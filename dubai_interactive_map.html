@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dubai Interactive Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>
+    #map { width: 100vw; height: 100vh; }
+    .legend { background: white; padding: 10px; line-height: 1.4; }
+    .legend i { width: 12px; height: 12px; float: left; margin-right: 5px; opacity: 0.9; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+  const map = L.map('map').setView([25.276987, 55.296249], 11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  const categories = {
+    "Tourist Spots": "blue",
+    "Hospitals": "red",
+    "Hotels": "green",
+    "Sobha Projects": "orange",
+    "Malls": "purple",
+    "Bars/Restaurants": "brown",
+    "Residential Communities": "cyan",
+    "Construction Progress": "black"
+  };
+
+  function addMarker(lat, lon, category, name, details) {
+    const marker = L.circleMarker([lat, lon], {
+      color: categories[category] || "gray",
+      radius: 8
+    }).addTo(map);
+    marker.bindPopup("<b>" + name + "</b><br/>" + details);
+  }
+
+  // Example markers (replace with full dataset)
+  addMarker(25.1972, 55.2744, "Tourist Spots", "Burj Khalifa", "Tallest building, must-see");
+  addMarker(25.1975, 55.2796, "Malls", "Dubai Mall", "Avg Price: AED 2200/sqft");
+  addMarker(25.2285, 55.3273, "Hospitals", "Dubai Hospital", "Major Govt Hospital");
+  addMarker(25.0834, 55.1491, "Sobha Projects", "Sobha Hartland", "Off-plan, ~70% complete");
+  addMarker(25.0780, 55.1886, "Construction Progress", "Palm Jebel Ali", "20% complete, avg AED 1800/sqft");
+</script>
+</body>
+</html>
